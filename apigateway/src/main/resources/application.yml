@@ -1,0 +1,32 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: auth-service-routes
+              uri: http://localhost:8081
+              predicates:
+                - Path=/auth/**
+
+            - id: auth-service-users
+              uri: http://localhost:8081
+              predicates:
+                - Path=/users/**
+
+            - id: budget-service-routes
+              uri: http://localhost:8082
+              predicates:
+                - Path=/budgets/**
+
+            - id: budget-service-categories
+              uri: http://localhost:8082
+              predicates:
+                - Path=/categories/**
+
+            - id: budget-service-transactions
+              uri: http://localhost:8082
+              predicates:
+                - Path=/transactions/**
+server:
+  port: 8080
